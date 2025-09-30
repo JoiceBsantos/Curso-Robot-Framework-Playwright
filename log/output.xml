@@ -1,0 +1,1189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-09-18T08:46:41.361373" rpa="false" schemaversion="5">
+<suite id="s1" name="Signup" source="C:\Qax\projects\walkdog-robot\tests\signup.robot">
+<test id="s1-t1" name="Deve poder cadastrar um novo dog walker" line="10">
+<kw name="Start session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-09-18T08:46:42.215061" level="INFO">{"browser": "webkit", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\Qax\\projects\\walkdog-robot\\log\\browser\\traces\\temp\\48656151-17bc-48cc-87a8-f2ff978f071f"}</msg>
+<msg time="2025-09-18T08:46:42.459864" level="INFO">Starting Browser process C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js using at 127.0.0.1:51864</msg>
+<msg time="2025-09-18T08:46:53.121125" level="INFO">Successfully created browser with options: {"browser":"webkit","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\Qax\\projects\\walkdog-robot\\log\\browser\\traces\\temp\\48656151-17bc-48cc-87a8-f2ff978f071f"}</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-09-18T08:46:42.213251" elapsed="10.908391"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-09-18T08:46:54.671513" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app</msg>
+<msg time="2025-09-18T08:46:54.671642" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>https://walkdog.vercel.app</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-09-18T08:46:53.122131" elapsed="1.549831"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:54.796784" level="INFO">Waited for Element with selector css=h1 &gt;&gt; text=Cuidado e diversão em cada passo at state visible</msg>
+<arg>css=h1 &gt;&gt; text=Cuidado e diversão em cada passo</arg>
+<arg>visible</arg>
+<arg>timeout= 5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:54.672404" elapsed="0.124746"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:42.211730" elapsed="12.585694"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T08:46:54.799236" level="INFO">${dog_walker} = {'name': 'Fernando Papito', 'email': 'papito@gmail.com', 'cpf': '00000014141', 'cep': '04534011', 'street': 'Rua Joaquim Floriano', 'district': 'Itaim Bibi', 'city_uf': 'São Paulo/SP', 'number': '1000...</msg>
+<var>${dog_walker}</var>
+<arg>name=Fernando Papito</arg>
+<arg>email=papito@gmail.com</arg>
+<arg>cpf=00000014141</arg>
+<arg>cep=04534011</arg>
+<arg>street=Rua Joaquim Floriano</arg>
+<arg>district=Itaim Bibi</arg>
+<arg>city_uf=São Paulo/SP</arg>
+<arg>number=1000</arg>
+<arg>details=Apto 28</arg>
+<arg>cnh=toretto.jpg</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T08:46:54.798058" elapsed="0.001263"/>
+</kw>
+<kw name="Go to signup page" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:46:54.802377" level="INFO">Clicks the element 'css=a[href="/signup"]'.</msg>
+<arg>css=a[href="/signup"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:54.801278" elapsed="0.225711"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:55.050642" level="INFO">Waited for Element with selector form h1 at state visible</msg>
+<arg>form h1</arg>
+<arg>visible</arg>
+<arg>timeout=5000</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.027291" elapsed="0.023734"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.133211" level="INFO">Text: 'Faça seu cadastro'</msg>
+<arg>form h1</arg>
+<arg>equal</arg>
+<arg>Faça seu cadastro</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.051393" elapsed="0.082001"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:54.800175" elapsed="0.333422"/>
+</kw>
+<kw name="Fill signup form" owner="signup">
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.136393" level="INFO">Fills the text 'Fernando Papito' in the given field.</msg>
+<arg>css=input[name=name]</arg>
+<arg>${dog_walker}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.135090" elapsed="0.030345"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.167027" level="INFO">Fills the text 'papito@gmail.com' in the given field.</msg>
+<arg>css=input[name=email]</arg>
+<arg>${dog_walker}[email]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.165855" elapsed="0.038049"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.205372" level="INFO">Fills the text '00000014141' in the given field.</msg>
+<arg>css=input[name=cpf]</arg>
+<arg>${dog_walker}[cpf]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.204264" elapsed="0.045478"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.251041" level="INFO">Fills the text '04534011' in the given field.</msg>
+<arg>css=input[name=cep]</arg>
+<arg>${dog_walker}[cep]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.250054" elapsed="0.038949"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:46:55.290428" level="INFO">Clicks the element 'css=input[type=button][value$=CEP]'.</msg>
+<arg>css=input[type=button][value$=CEP]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.289315" elapsed="0.220992"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:46:55.890818" level="INFO">Property: 'Rua Joaquim Floriano'</msg>
+<arg>css=input[name=addressStreet]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[street]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.510641" elapsed="0.380346"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:46:55.917315" level="INFO">Property: 'Itaim Bibi'</msg>
+<arg>css=input[name=addressDistrict]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[district]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.891275" elapsed="0.026392"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:46:55.946509" level="INFO">Property: 'São Paulo/SP'</msg>
+<arg>css=input[name=addressCityUf]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[city_uf]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.918342" elapsed="0.028586"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.948216" level="INFO">Fills the text '1000' in the given field.</msg>
+<arg>css=input[name=addressNumber]</arg>
+<arg>${dog_walker}[number]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.947207" elapsed="0.022891"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:46:55.971606" level="INFO">Fills the text 'Apto 28' in the given field.</msg>
+<arg>css=input[name=addressDetails]</arg>
+<arg>${dog_walker}[details]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:55.970450" elapsed="0.032902"/>
+</kw>
+<kw name="Upload File By Selector" owner="Browser">
+<arg>css=input[type=file]</arg>
+<arg>${EXECDIR}/resources/fixtures/${dog_walker}[cnh]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Uploads file from ``path`` to file input element matched by selector.</doc>
+<status status="PASS" start="2025-09-18T08:46:56.003838" elapsed="0.736647"/>
+</kw>
+<arg>${dog_walker}</arg>
+<status status="PASS" start="2025-09-18T08:46:55.134250" elapsed="1.606531"/>
+</kw>
+<kw name="Submit signup form" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:46:56.743445" level="INFO">Clicks the element 'css=.button-register'.</msg>
+<arg>css=.button-register</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:56.742545" elapsed="0.297531"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:56.741732" elapsed="0.298596"/>
+</kw>
+<kw name="Popup should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:57.293368" level="INFO">Waited for Element with selector css=.swal2-html-container at state visible</msg>
+<arg>css=.swal2-html-container</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:57.042152" elapsed="0.251672"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:46:57.351946" level="INFO">Text: 'Recebemos o seu cadastro e em breve retornaremos o contato.'</msg>
+<arg>css=.swal2-html-container</arg>
+<arg>equal</arg>
+<arg>${expected_text}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:57.294481" elapsed="0.057643"/>
+</kw>
+<arg>Recebemos o seu cadastro e em breve retornaremos o contato.</arg>
+<status status="PASS" start="2025-09-18T08:46:57.041195" elapsed="0.311196"/>
+</kw>
+<kw name="Finish session" owner="base" type="TEARDOWN">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2025-09-18T08:46:57.639003" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-1.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<arg>fullPage=True</arg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2025-09-18T08:46:57.353928" elapsed="0.285397"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:57.353111" elapsed="0.286405"/>
+</kw>
+<msg time="2025-09-18T08:46:57.675989" level="INFO">Switching context to context=331bbe63-7916-4326-8c81-8c0aab265ebc in CURRENT</msg>
+<msg time="2025-09-18T08:46:57.695774" level="INFO">Successfully changed active context: context=331bbe63-7916-4326-8c81-8c0aab265ebc</msg>
+<msg time="2025-09-18T08:46:57.743431" level="INFO">Successfully closed Context</msg>
+<tag>smoke</tag>
+<status status="PASS" start="2025-09-18T08:46:42.209643" elapsed="15.430171"/>
+</test>
+<test id="s1-t2" name="Não deve cadastar se os campos obrigatórios não forem preenchidos" line="30">
+<kw name="Start session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-09-18T08:46:57.752879" level="INFO">Switching browser to browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:46:57.757777" level="INFO">Successfully changed active browser: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:46:57.757997" level="INFO">Reusing existing browser with id: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-09-18T08:46:57.750823" elapsed="0.007277"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-09-18T08:46:58.856545" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app</msg>
+<msg time="2025-09-18T08:46:58.856655" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>https://walkdog.vercel.app</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-09-18T08:46:57.758400" elapsed="1.098453"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:58.943157" level="INFO">Waited for Element with selector css=h1 &gt;&gt; text=Cuidado e diversão em cada passo at state visible</msg>
+<arg>css=h1 &gt;&gt; text=Cuidado e diversão em cada passo</arg>
+<arg>visible</arg>
+<arg>timeout= 5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:58.857122" elapsed="0.086388"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:57.749604" elapsed="1.194068"/>
+</kw>
+<kw name="Go to signup page" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:46:58.945879" level="INFO">Clicks the element 'css=a[href="/signup"]'.</msg>
+<arg>css=a[href="/signup"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:58.945068" elapsed="0.280008"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.246406" level="INFO">Waited for Element with selector form h1 at state visible</msg>
+<arg>form h1</arg>
+<arg>visible</arg>
+<arg>timeout=5000</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.225379" elapsed="0.021314"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:46:59.332668" level="INFO">Text: 'Faça seu cadastro'</msg>
+<arg>form h1</arg>
+<arg>equal</arg>
+<arg>Faça seu cadastro</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.247101" elapsed="0.085749"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:58.944321" elapsed="0.388796"/>
+</kw>
+<kw name="Submit signup form" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:46:59.335506" level="INFO">Clicks the element 'css=.button-register'.</msg>
+<arg>css=.button-register</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.334557" elapsed="0.248497"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:59.333692" elapsed="0.249760"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.608960" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=Informe o seu nome completo at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.584781" elapsed="0.024450"/>
+</kw>
+<arg>Informe o seu nome completo</arg>
+<status status="PASS" start="2025-09-18T08:46:59.583938" elapsed="0.025740"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.628326" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=Informe o seu melhor email at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.611172" elapsed="0.017689"/>
+</kw>
+<arg>Informe o seu melhor email</arg>
+<status status="PASS" start="2025-09-18T08:46:59.610353" elapsed="0.018762"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.642691" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=Informe o seu CPF at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.630508" elapsed="0.012481"/>
+</kw>
+<arg>Informe o seu CPF</arg>
+<status status="PASS" start="2025-09-18T08:46:59.629700" elapsed="0.013495"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.658431" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=Informe o seu CEP at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.644855" elapsed="0.013875"/>
+</kw>
+<arg>Informe o seu CEP</arg>
+<status status="PASS" start="2025-09-18T08:46:59.643890" elapsed="0.015053"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.673363" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=Informe um número maior que zero at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.660520" elapsed="0.013091"/>
+</kw>
+<arg>Informe um número maior que zero</arg>
+<status status="PASS" start="2025-09-18T08:46:59.659524" elapsed="0.014244"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:46:59.692086" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=Adcione um documento com foto (RG ou CHN) at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.675299" elapsed="0.017061"/>
+</kw>
+<arg>Adcione um documento com foto (RG ou CHN)</arg>
+<status status="PASS" start="2025-09-18T08:46:59.674461" elapsed="0.018085"/>
+</kw>
+<kw name="Finish session" owner="base" type="TEARDOWN">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2025-09-18T08:46:59.942356" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-2.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-2.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<arg>fullPage=True</arg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2025-09-18T08:46:59.694166" elapsed="0.249142"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:46:59.693352" elapsed="0.250214"/>
+</kw>
+<msg time="2025-09-18T08:46:59.977941" level="INFO">Switching context to context=ddba0931-42b2-4d62-b855-b433749ea228 in CURRENT</msg>
+<msg time="2025-09-18T08:46:59.989441" level="INFO">Successfully changed active context: context=ddba0931-42b2-4d62-b855-b433749ea228</msg>
+<msg time="2025-09-18T08:47:00.036115" level="INFO">Successfully closed Context</msg>
+<tag>required</tag>
+<status status="PASS" start="2025-09-18T08:46:57.745398" elapsed="2.198562"/>
+</test>
+<test id="s1-t3" name="Não deve cadastar se o CPF for incorreto" line="43">
+<kw name="Start session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-09-18T08:47:00.045511" level="INFO">Switching browser to browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:47:00.049917" level="INFO">Successfully changed active browser: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:47:00.050169" level="INFO">Reusing existing browser with id: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-09-18T08:47:00.044312" elapsed="0.005958"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-09-18T08:47:01.461154" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app</msg>
+<msg time="2025-09-18T08:47:01.461297" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>https://walkdog.vercel.app</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-09-18T08:47:00.050556" elapsed="1.411099"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:01.543859" level="INFO">Waited for Element with selector css=h1 &gt;&gt; text=Cuidado e diversão em cada passo at state visible</msg>
+<arg>css=h1 &gt;&gt; text=Cuidado e diversão em cada passo</arg>
+<arg>visible</arg>
+<arg>timeout= 5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.462012" elapsed="0.082105"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:00.042738" elapsed="1.501556"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T08:47:01.545962" level="INFO">${dog_walker} = {'name': 'Fernando Papito', 'email': 'papito@gmail.com', 'cpf': '000000141aa', 'cep': '04534011', 'street': 'Rua Joaquim Floriano', 'district': 'Itaim Bibi', 'city_uf': 'São Paulo/SP', 'number': '1000...</msg>
+<var>${dog_walker}</var>
+<arg>name=Fernando Papito</arg>
+<arg>email=papito@gmail.com</arg>
+<arg>cpf=000000141aa</arg>
+<arg>cep=04534011</arg>
+<arg>street=Rua Joaquim Floriano</arg>
+<arg>district=Itaim Bibi</arg>
+<arg>city_uf=São Paulo/SP</arg>
+<arg>number=1000</arg>
+<arg>details=Apto 28</arg>
+<arg>cnh=toretto.jpg</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.544784" elapsed="0.001250"/>
+</kw>
+<kw name="Go to signup page" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:01.548614" level="INFO">Clicks the element 'css=a[href="/signup"]'.</msg>
+<arg>css=a[href="/signup"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.547462" elapsed="0.249280"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:01.824933" level="INFO">Waited for Element with selector form h1 at state visible</msg>
+<arg>form h1</arg>
+<arg>visible</arg>
+<arg>timeout=5000</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.797077" elapsed="0.028110"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:47:01.897257" level="INFO">Text: 'Faça seu cadastro'</msg>
+<arg>form h1</arg>
+<arg>equal</arg>
+<arg>Faça seu cadastro</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.825460" elapsed="0.071968"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:01.546737" elapsed="0.350896"/>
+</kw>
+<kw name="Fill signup form" owner="signup">
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:01.899893" level="INFO">Fills the text 'Fernando Papito' in the given field.</msg>
+<arg>css=input[name=name]</arg>
+<arg>${dog_walker}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.898998" elapsed="0.028399"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:01.929539" level="INFO">Fills the text 'papito@gmail.com' in the given field.</msg>
+<arg>css=input[name=email]</arg>
+<arg>${dog_walker}[email]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.927819" elapsed="0.039712"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:01.968967" level="INFO">Fills the text '000000141aa' in the given field.</msg>
+<arg>css=input[name=cpf]</arg>
+<arg>${dog_walker}[cpf]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:01.967903" elapsed="0.039941"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:02.009288" level="INFO">Fills the text '04534011' in the given field.</msg>
+<arg>css=input[name=cep]</arg>
+<arg>${dog_walker}[cep]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.008186" elapsed="0.041873"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:02.051469" level="INFO">Clicks the element 'css=input[type=button][value$=CEP]'.</msg>
+<arg>css=input[type=button][value$=CEP]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.050429" elapsed="0.196317"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:02.683489" level="INFO">Property: 'Rua Joaquim Floriano'</msg>
+<arg>css=input[name=addressStreet]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[street]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.247088" elapsed="0.436558"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:02.708209" level="INFO">Property: 'Itaim Bibi'</msg>
+<arg>css=input[name=addressDistrict]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[district]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.683903" elapsed="0.024472"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:02.732684" level="INFO">Property: 'São Paulo/SP'</msg>
+<arg>css=input[name=addressCityUf]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[city_uf]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.708651" elapsed="0.024198"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:02.734296" level="INFO">Fills the text '1000' in the given field.</msg>
+<arg>css=input[name=addressNumber]</arg>
+<arg>${dog_walker}[number]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.733138" elapsed="0.027872"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:02.762642" level="INFO">Fills the text 'Apto 28' in the given field.</msg>
+<arg>css=input[name=addressDetails]</arg>
+<arg>${dog_walker}[details]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.761426" elapsed="0.031842"/>
+</kw>
+<kw name="Upload File By Selector" owner="Browser">
+<arg>css=input[type=file]</arg>
+<arg>${EXECDIR}/resources/fixtures/${dog_walker}[cnh]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Uploads file from ``path`` to file input element matched by selector.</doc>
+<status status="PASS" start="2025-09-18T08:47:02.793576" elapsed="0.510865"/>
+</kw>
+<arg>${dog_walker}</arg>
+<status status="PASS" start="2025-09-18T08:47:01.898150" elapsed="1.406495"/>
+</kw>
+<kw name="Submit signup form" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:03.306725" level="INFO">Clicks the element 'css=.button-register'.</msg>
+<arg>css=.button-register</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:03.305919" elapsed="0.236860"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:03.305165" elapsed="0.237992"/>
+</kw>
+<kw name="Alert should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:03.559462" level="INFO">Waited for Element with selector css=.alert-error &gt;&gt; text=CPF inválido at state visible</msg>
+<arg>css=.alert-error &gt;&gt; text=${expected_text}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:03.545728" elapsed="0.013981"/>
+</kw>
+<arg>CPF inválido</arg>
+<status status="PASS" start="2025-09-18T08:47:03.544066" elapsed="0.015811"/>
+</kw>
+<kw name="Finish session" owner="base" type="TEARDOWN">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2025-09-18T08:47:03.840685" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-3.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-3.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<arg>fullPage=True</arg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2025-09-18T08:47:03.561303" elapsed="0.279626"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:03.560505" elapsed="0.280571"/>
+</kw>
+<msg time="2025-09-18T08:47:03.867758" level="INFO">Switching context to context=db20551e-62a2-4fd3-b4ad-5c3bc96b25a9 in CURRENT</msg>
+<msg time="2025-09-18T08:47:03.883681" level="INFO">Successfully changed active context: context=db20551e-62a2-4fd3-b4ad-5c3bc96b25a9</msg>
+<msg time="2025-09-18T08:47:03.907829" level="INFO">Successfully closed Context</msg>
+<tag>cpf_inv</tag>
+<status status="PASS" start="2025-09-18T08:47:00.037774" elapsed="3.803705"/>
+</test>
+<test id="s1-t4" name="Deve poder cadastrar um novo dog walker que sabe cuidar de pets" line="63">
+<kw name="Start session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-09-18T08:47:03.914768" level="INFO">Switching browser to browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:47:03.919608" level="INFO">Successfully changed active browser: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:47:03.920725" level="INFO">Reusing existing browser with id: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-09-18T08:47:03.913619" elapsed="0.007251"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-09-18T08:47:05.061239" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app</msg>
+<msg time="2025-09-18T08:47:05.061382" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>https://walkdog.vercel.app</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-09-18T08:47:03.921284" elapsed="1.140453"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:05.158247" level="INFO">Waited for Element with selector css=h1 &gt;&gt; text=Cuidado e diversão em cada passo at state visible</msg>
+<arg>css=h1 &gt;&gt; text=Cuidado e diversão em cada passo</arg>
+<arg>visible</arg>
+<arg>timeout= 5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.062114" elapsed="0.096425"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:03.912790" elapsed="1.245934"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T08:47:05.160536" level="INFO">${dog_walker} = {'name': 'Dominic Toretto', 'email': 'toretto@gmail.com', 'cpf': '00000014141', 'cep': '04534011', 'street': 'Rua Joaquim Floriano', 'district': 'Itaim Bibi', 'city_uf': 'São Paulo/SP', 'number': '100...</msg>
+<var>${dog_walker}</var>
+<arg>name=Dominic Toretto</arg>
+<arg>email=toretto@gmail.com</arg>
+<arg>cpf=00000014141</arg>
+<arg>cep=04534011</arg>
+<arg>street=Rua Joaquim Floriano</arg>
+<arg>district=Itaim Bibi</arg>
+<arg>city_uf=São Paulo/SP</arg>
+<arg>number=1000</arg>
+<arg>details=Apto 28</arg>
+<arg>cnh=toretto.jpg</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.159687" elapsed="0.000908"/>
+</kw>
+<kw name="Go to signup page" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:05.162966" level="INFO">Clicks the element 'css=a[href="/signup"]'.</msg>
+<arg>css=a[href="/signup"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.161842" elapsed="0.258244"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:05.443615" level="INFO">Waited for Element with selector form h1 at state visible</msg>
+<arg>form h1</arg>
+<arg>visible</arg>
+<arg>timeout=5000</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.420396" elapsed="0.023491"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:47:05.511300" level="INFO">Text: 'Faça seu cadastro'</msg>
+<arg>form h1</arg>
+<arg>equal</arg>
+<arg>Faça seu cadastro</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.444167" elapsed="0.067294"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:05.161074" elapsed="0.350549"/>
+</kw>
+<kw name="Fill signup form" owner="signup">
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:05.513835" level="INFO">Fills the text 'Dominic Toretto' in the given field.</msg>
+<arg>css=input[name=name]</arg>
+<arg>${dog_walker}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.513025" elapsed="0.033847"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:05.549014" level="INFO">Fills the text 'toretto@gmail.com' in the given field.</msg>
+<arg>css=input[name=email]</arg>
+<arg>${dog_walker}[email]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.547366" elapsed="0.046781"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:05.596031" level="INFO">Fills the text '00000014141' in the given field.</msg>
+<arg>css=input[name=cpf]</arg>
+<arg>${dog_walker}[cpf]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.594641" elapsed="0.038401"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:05.634377" level="INFO">Fills the text '04534011' in the given field.</msg>
+<arg>css=input[name=cep]</arg>
+<arg>${dog_walker}[cep]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.633361" elapsed="0.037207"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:05.672237" level="INFO">Clicks the element 'css=input[type=button][value$=CEP]'.</msg>
+<arg>css=input[type=button][value$=CEP]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.670975" elapsed="0.232157"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:06.360759" level="INFO">Property: 'Rua Joaquim Floriano'</msg>
+<arg>css=input[name=addressStreet]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[street]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:05.903685" elapsed="0.457274"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:06.386704" level="INFO">Property: 'Itaim Bibi'</msg>
+<arg>css=input[name=addressDistrict]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[district]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:06.361332" elapsed="0.025565"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:06.412040" level="INFO">Property: 'São Paulo/SP'</msg>
+<arg>css=input[name=addressCityUf]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[city_uf]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:06.387181" elapsed="0.025103"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:06.414402" level="INFO">Fills the text '1000' in the given field.</msg>
+<arg>css=input[name=addressNumber]</arg>
+<arg>${dog_walker}[number]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:06.412823" elapsed="0.030239"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:06.445120" level="INFO">Fills the text 'Apto 28' in the given field.</msg>
+<arg>css=input[name=addressDetails]</arg>
+<arg>${dog_walker}[details]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:06.443487" elapsed="0.033676"/>
+</kw>
+<kw name="Upload File By Selector" owner="Browser">
+<arg>css=input[type=file]</arg>
+<arg>${EXECDIR}/resources/fixtures/${dog_walker}[cnh]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Uploads file from ``path`` to file input element matched by selector.</doc>
+<status status="PASS" start="2025-09-18T08:47:06.477467" elapsed="0.464810"/>
+</kw>
+<arg>${dog_walker}</arg>
+<status status="PASS" start="2025-09-18T08:47:05.512200" elapsed="1.430293"/>
+</kw>
+<kw name="Additional Service" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:06.944725" level="INFO">Clicks the element 'xpath=//span[text()="Cuidar"]/..'.</msg>
+<arg>xpath=//span[text()="${additional_service}"]/..</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:06.943753" elapsed="0.269665"/>
+</kw>
+<arg>Cuidar</arg>
+<status status="PASS" start="2025-09-18T08:47:06.942957" elapsed="0.270758"/>
+</kw>
+<kw name="Submit signup form" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:07.216934" level="INFO">Clicks the element 'css=.button-register'.</msg>
+<arg>css=.button-register</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:07.215716" elapsed="0.269541"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:07.214533" elapsed="0.270929"/>
+</kw>
+<kw name="Popup should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:07.724445" level="INFO">Waited for Element with selector css=.swal2-html-container at state visible</msg>
+<arg>css=.swal2-html-container</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:07.486959" elapsed="0.237749"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:47:07.774307" level="INFO">Text: 'Recebemos o seu cadastro e em breve retornaremos o contato.'</msg>
+<arg>css=.swal2-html-container</arg>
+<arg>equal</arg>
+<arg>${expected_text}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:07.725013" elapsed="0.049474"/>
+</kw>
+<arg>Recebemos o seu cadastro e em breve retornaremos o contato.</arg>
+<status status="PASS" start="2025-09-18T08:47:07.486068" elapsed="0.288590"/>
+</kw>
+<kw name="Finish session" owner="base" type="TEARDOWN">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2025-09-18T08:47:08.064333" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-4.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-4.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<arg>fullPage=True</arg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2025-09-18T08:47:07.776570" elapsed="0.288204"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:07.775510" elapsed="0.289483"/>
+</kw>
+<msg time="2025-09-18T08:47:08.094802" level="INFO">Switching context to context=e9af5f11-9095-44e4-bf92-056b02ae2fa5 in CURRENT</msg>
+<msg time="2025-09-18T08:47:08.110956" level="INFO">Successfully changed active context: context=e9af5f11-9095-44e4-bf92-056b02ae2fa5</msg>
+<msg time="2025-09-18T08:47:08.147672" level="INFO">Successfully closed Context</msg>
+<tag>aservice</tag>
+<status status="PASS" start="2025-09-18T08:47:03.908995" elapsed="4.156291"/>
+</test>
+<test id="s1-t5" name="Deve poder cadastrar um novo dog walker que sabe adestrar pets" line="85">
+<kw name="Start session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2025-09-18T08:47:08.156533" level="INFO">Switching browser to browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:47:08.159687" level="INFO">Successfully changed active browser: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<msg time="2025-09-18T08:47:08.159926" level="INFO">Reusing existing browser with id: browser=7972b693-1b7b-45ba-be72-47bf9f64feb3</msg>
+<arg>browser=${BROWSER}</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2025-09-18T08:47:08.155605" elapsed="0.004531"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2025-09-18T08:47:09.250044" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app</msg>
+<msg time="2025-09-18T08:47:09.250173" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>https://walkdog.vercel.app</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2025-09-18T08:47:08.160669" elapsed="1.089746"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:09.355258" level="INFO">Waited for Element with selector css=h1 &gt;&gt; text=Cuidado e diversão em cada passo at state visible</msg>
+<arg>css=h1 &gt;&gt; text=Cuidado e diversão em cada passo</arg>
+<arg>visible</arg>
+<arg>timeout= 5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.250717" elapsed="0.104815"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:08.154791" elapsed="1.200916"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T08:47:09.356869" level="INFO">${dog_walker} = {'name': 'Papito Fernado', 'email': 'papito@yahoo.com', 'cpf': '00000014141', 'cep': '04534011', 'street': 'Rua Joaquim Floriano', 'district': 'Itaim Bibi', 'city_uf': 'São Paulo/SP', 'number': '1000'...</msg>
+<var>${dog_walker}</var>
+<arg>name=Papito Fernado</arg>
+<arg>email=papito@yahoo.com</arg>
+<arg>cpf=00000014141</arg>
+<arg>cep=04534011</arg>
+<arg>street=Rua Joaquim Floriano</arg>
+<arg>district=Itaim Bibi</arg>
+<arg>city_uf=São Paulo/SP</arg>
+<arg>number=1000</arg>
+<arg>details=Apto 28</arg>
+<arg>cnh=toretto.jpg</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.356114" elapsed="0.000809"/>
+</kw>
+<kw name="Go to signup page" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:09.359137" level="INFO">Clicks the element 'css=a[href="/signup"]'.</msg>
+<arg>css=a[href="/signup"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.358314" elapsed="0.234157"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:09.624437" level="INFO">Waited for Element with selector form h1 at state visible</msg>
+<arg>form h1</arg>
+<arg>visible</arg>
+<arg>timeout=5000</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.592793" elapsed="0.031907"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:47:09.697213" level="INFO">Text: 'Faça seu cadastro'</msg>
+<arg>form h1</arg>
+<arg>equal</arg>
+<arg>Faça seu cadastro</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.625170" elapsed="0.072207"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:09.357497" elapsed="0.340039"/>
+</kw>
+<kw name="Fill signup form" owner="signup">
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:09.699678" level="INFO">Fills the text 'Papito Fernado' in the given field.</msg>
+<arg>css=input[name=name]</arg>
+<arg>${dog_walker}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.698872" elapsed="0.026234"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:09.726787" level="INFO">Fills the text 'papito@yahoo.com' in the given field.</msg>
+<arg>css=input[name=email]</arg>
+<arg>${dog_walker}[email]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.725449" elapsed="0.036235"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:09.763070" level="INFO">Fills the text '00000014141' in the given field.</msg>
+<arg>css=input[name=cpf]</arg>
+<arg>${dog_walker}[cpf]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.761983" elapsed="0.040769"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:09.804134" level="INFO">Fills the text '04534011' in the given field.</msg>
+<arg>css=input[name=cep]</arg>
+<arg>${dog_walker}[cep]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.803100" elapsed="0.040538"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:09.845093" level="INFO">Clicks the element 'css=input[type=button][value$=CEP]'.</msg>
+<arg>css=input[type=button][value$=CEP]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:09.843966" elapsed="0.205125"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:10.428100" level="INFO">Property: 'Rua Joaquim Floriano'</msg>
+<arg>css=input[name=addressStreet]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[street]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:10.049680" elapsed="0.378636"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:10.450951" level="INFO">Property: 'Itaim Bibi'</msg>
+<arg>css=input[name=addressDistrict]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[district]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:10.428695" elapsed="0.022438"/>
+</kw>
+<kw name="Get Property" owner="Browser">
+<msg time="2025-09-18T08:47:10.479878" level="INFO">Property: 'São Paulo/SP'</msg>
+<arg>css=input[name=addressCityUf]</arg>
+<arg>value</arg>
+<arg>equal</arg>
+<arg>${dog_walker}[city_uf]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the ``property`` of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:10.451422" elapsed="0.028630"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:10.481929" level="INFO">Fills the text '1000' in the given field.</msg>
+<arg>css=input[name=addressNumber]</arg>
+<arg>${dog_walker}[number]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:10.480342" elapsed="0.028352"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2025-09-18T08:47:10.510151" level="INFO">Fills the text 'Apto 28' in the given field.</msg>
+<arg>css=input[name=addressDetails]</arg>
+<arg>${dog_walker}[details]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:10.509002" elapsed="0.034513"/>
+</kw>
+<kw name="Upload File By Selector" owner="Browser">
+<arg>css=input[type=file]</arg>
+<arg>${EXECDIR}/resources/fixtures/${dog_walker}[cnh]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Uploads file from ``path`` to file input element matched by selector.</doc>
+<status status="PASS" start="2025-09-18T08:47:10.544094" elapsed="0.467698"/>
+</kw>
+<arg>${dog_walker}</arg>
+<status status="PASS" start="2025-09-18T08:47:09.698062" elapsed="1.314025"/>
+</kw>
+<kw name="Additional Service" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:11.015113" level="INFO">Clicks the element 'xpath=//span[text()="Adestrar"]/..'.</msg>
+<arg>xpath=//span[text()="${additional_service}"]/..</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:11.013733" elapsed="0.310798"/>
+</kw>
+<arg>Adestrar</arg>
+<status status="PASS" start="2025-09-18T08:47:11.012846" elapsed="0.311975"/>
+</kw>
+<kw name="Submit signup form" owner="signup">
+<kw name="Click" owner="Browser">
+<msg time="2025-09-18T08:47:11.327840" level="INFO">Clicks the element 'css=.button-register'.</msg>
+<arg>css=.button-register</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:11.326557" elapsed="0.217268"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:11.325524" elapsed="0.218532"/>
+</kw>
+<kw name="Popup should be" owner="signup">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2025-09-18T08:47:11.781835" level="INFO">Waited for Element with selector css=.swal2-html-container at state visible</msg>
+<arg>css=.swal2-html-container</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2025-09-18T08:47:11.545406" elapsed="0.237065"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2025-09-18T08:47:11.835719" level="INFO">Text: 'Recebemos o seu cadastro e em breve retornaremos o contato.'</msg>
+<arg>css=.swal2-html-container</arg>
+<arg>equal</arg>
+<arg>${expected_text}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2025-09-18T08:47:11.782794" elapsed="0.053176"/>
+</kw>
+<arg>Recebemos o seu cadastro e em breve retornaremos o contato.</arg>
+<status status="PASS" start="2025-09-18T08:47:11.544613" elapsed="0.291612"/>
+</kw>
+<kw name="Finish session" owner="base" type="TEARDOWN">
+<kw name="Take Screenshot" owner="Browser">
+<msg time="2025-09-18T08:47:12.131866" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-5.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-5.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<arg>fullPage=True</arg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2025-09-18T08:47:11.838391" elapsed="0.294090"/>
+</kw>
+<status status="PASS" start="2025-09-18T08:47:11.837427" elapsed="0.295282"/>
+</kw>
+<msg time="2025-09-18T08:47:12.168697" level="INFO">Switching context to context=c899229c-9674-4e8b-9c04-287bec425f86 in CURRENT</msg>
+<msg time="2025-09-18T08:47:12.178882" level="INFO">Successfully changed active context: context=c899229c-9674-4e8b-9c04-287bec425f86</msg>
+<msg time="2025-09-18T08:47:12.215222" level="INFO">Successfully closed Context</msg>
+<tag>aservice</tag>
+<status status="PASS" start="2025-09-18T08:47:08.149656" elapsed="3.983394"/>
+</test>
+<doc>Suíte de testes fr cadastro de dog walker</doc>
+<status status="PASS" start="2025-09-18T08:46:41.386154" elapsed="30.831016"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="2" fail="0" skip="0">aservice</stat>
+<stat pass="1" fail="0" skip="0">cpf_inv</stat>
+<stat pass="1" fail="0" skip="0">required</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat name="Signup" id="s1" pass="5" fail="0" skip="0">Signup</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

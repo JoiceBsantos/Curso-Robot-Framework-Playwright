@@ -1,0 +1,49 @@
+{"level":30,"time":"2025-09-30T16:50:12.443Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Listening on 127.0.0.1:53503"}
+(node:14908) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+{"level":30,"time":"2025-09-30T16:50:12.916Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Start of node method newBrowser"}
+{"level":30,"time":"2025-09-30T16:50:25.976Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Adding browser to stack: chromium, version: 140.0.7339.16"}
+{"level":30,"time":"2025-09-30T16:50:25.977Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"End of node method newBrowser"}
+{"level":30,"time":"2025-09-30T16:50:25.977Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Adding 0 contexts to browser"}
+{"level":30,"time":"2025-09-30T16:50:25.985Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Start of node method newPage"}
+{"level":30,"time":"2025-09-30T16:50:25.986Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"currentBrowser: {\"name\":\"chromium\",\"browser\":{\"_type\":\"Browser\",\"_guid\":\"browser@be162f1e78919e8d24940642abc74bb9\"},\"headless\":false,\"_contextStack\":[],\"id\":\"browser=a5bd3285-ea30-48d7-a4a9-ce883c11c654\"}"}
+{"level":30,"time":"2025-09-30T16:50:26.008Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Setting default timeout for context context=1aaadb8a-3e9f-477b-acc3-2eb8003b1569 to 10000"}
+{"level":30,"time":"2025-09-30T16:50:26.009Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Changed active context: context=1aaadb8a-3e9f-477b-acc3-2eb8003b1569"}
+{"level":30,"time":"2025-09-30T16:50:28.280Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Video path: undefined"}
+{"level":30,"time":"2025-09-30T16:50:28.281Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Changed active page"}
+{"level":30,"time":"2025-09-30T16:50:29.299Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"End of node method newPage"}
+{"level":30,"time":"2025-09-30T16:50:29.369Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Start of node method closeBrowser"}
+{"level":30,"time":"2025-09-30T16:50:29.406Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Removed page=0ac117cf-4544-49ca-81d8-16e46e9d5210 from context=1aaadb8a-3e9f-477b-acc3-2eb8003b1569 page stack"}
+{"level":30,"time":"2025-09-30T16:50:30.459Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"End of node method closeBrowser"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js:12227:15)
+    at PlaywrightServer.getActiveBrowser (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js:13124:59)
+    at PlaywrightServer.setTimeout (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js:13372:57)
+    at Object.onReceiveHalfClose (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server.js:1461:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server-interceptors.js:575:31)
+    at BaseServerInterceptingCall.handleEndEvent (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server-interceptors.js:615:14)
+    at ServerHttp2Stream.<anonymous> (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server-interceptors.js:382:18)
+    at ServerHttp2Stream.emit (node:events:530:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+=============================================================
+{"level":30,"time":"2025-09-30T16:50:30.469Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-09-30T16:50:30.469Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"End of node method getBrowserCatalog"}
+================= Original suppressed error =================
+Error: Browser has been closed.
+    at PlaywrightState.getActiveBrowser (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js:12227:15)
+    at PlaywrightServer.getActiveBrowser (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js:13124:59)
+    at PlaywrightServer.setTimeout (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\index.js:13372:57)
+    at Object.onReceiveHalfClose (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server.js:1461:25)
+    at BaseServerInterceptingCall.maybePushNextMessage (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server-interceptors.js:575:31)
+    at BaseServerInterceptingCall.handleEndEvent (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server-interceptors.js:615:14)
+    at ServerHttp2Stream.<anonymous> (C:\Users\590055\AppData\Local\Programs\Python\Python313\Lib\site-packages\Browser\wrapper\node_modules\@grpc\grpc-js\build\src\server-interceptors.js:382:18)
+    at ServerHttp2Stream.emit (node:events:530:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+=============================================================
+{"level":30,"time":"2025-09-30T16:50:30.482Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Start of node method getBrowserCatalog"}
+{"level":30,"time":"2025-09-30T16:50:30.482Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"End of node method getBrowserCatalog"}
+{"level":30,"time":"2025-09-30T16:50:30.988Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"Start of node method closeAllBrowsers"}
+{"level":30,"time":"2025-09-30T16:50:30.988Z","pid":14908,"hostname":"VPSEDEVL629d02","msg":"End of node method closeAllBrowsers"}
