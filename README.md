@@ -1,7 +1,7 @@
 # WalkDog Robot Framework + Playwright
 Projeto de automação de testes usando Robot Framework e Playwright.
 
-Aprendi essas ferramentas para aplicar testes automatizados no trabalho. O curso é ideal para iniciantes, sem necessidade de experiência prévia em programação, oferecendo uma introdução prática à automação de testes.
+Durante os dois primeiro meses de estágio, tive que aprender essas ferramenta para aplicar testes automatizados no trabalho. O curso é ideal para iniciantes, sem necessidade de experiência prévia em programação, oferecendo uma introdução prática à automação de testes. Essa experiência foi desafiadora porem muito satisfatória. 
 
 📖 **Sobre o Robot Framework**
 
